@@ -1,0 +1,220 @@
+:root {
+  color-scheme: light;
+  --bg-1: #f5efe7;
+  --bg-2: #e3f0ff;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.7);
+  --text: #142033;
+  --muted: #5b6475;
+  --accent: #0f62fe;
+  --accent-dark: #0b4cc0;
+  --error-bg: #fff0f0;
+  --error-text: #b42318;
+  --success-bg: #eefbf3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(15, 98, 254, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(255, 169, 77, 0.18), transparent 28%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 0.95;
+  margin: 16px 0 18px;
+  max-width: 10ch;
+}
+
+.hero p {
+  max-width: 34rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--panel-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 24px 80px rgba(20, 32, 51, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(20, 32, 51, 0.12);
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input:focus {
+  border-color: rgba(15, 98, 254, 0.65);
+  box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.15);
+}
+
+button {
+  border: 0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading,
+.error,
+.result {
+  margin-top: 18px;
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.loading {
+  background: rgba(15, 98, 254, 0.08);
+  color: var(--accent-dark);
+}
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.result {
+  background: var(--success-bg);
+  border: 1px solid rgba(40, 167, 69, 0.14);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.result-header button {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #142033;
+}
+
+.result-header button:hover {
+  background: #0c1422;
+}
+
+#short-url-link {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.original-url {
+  margin: 10px 0 0;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 20px 0 28px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 20px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .result-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

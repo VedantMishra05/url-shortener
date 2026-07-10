@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple URL Shortener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow">Simple URL Shortener</div>
+        <h1>Turn long links into short, trackable URLs.</h1>
+        <p>
+          Paste a link, generate a short code, copy it in one click, and see
+          click analytics from the API.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="shorten-form" class="form">
+          <label for="url-input">Long URL</label>
+          <div class="input-row">
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              placeholder="https://www.google.com/search?q=nodejs"
+              autocomplete="off"
+              required
+            />
+            <button id="submit-button" type="submit">Shorten URL</button>
+          </div>
+        </form>
+
+        <div id="loading-indicator" class="loading hidden" aria-live="polite">
+          Generating short URL...
+        </div>
+        <div id="error-message" class="error hidden" role="alert"></div>
+
+        <div id="result-card" class="result hidden">
+          <div class="result-header">
+            <span>Generated short URL</span>
+            <button id="copy-button" type="button">Copy to clipboard</button>
+          </div>
+          <a id="short-url-link" href="#" target="_blank" rel="noreferrer"></a>
+          <p id="original-url" class="original-url"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
